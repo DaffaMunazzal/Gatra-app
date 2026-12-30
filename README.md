@@ -1,6 +1,6 @@
 <div align="center">
 
-# DealDeck
+# Gatra-App
 
 **A local-first point-of-sale and store management desktop app for Indonesian small businesses (UMKM).**
 
@@ -9,7 +9,7 @@
 ![Rust](https://img.shields.io/badge/Rust-backend-000000?logo=rust&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in_development-4353EB)
 
-<img src="docs/dashboard.png" alt="DealDeck dashboard with product activity, order chart, daily agenda, calendar and tasks" width="100%">
+<img src="docs/dashboard.png" alt="Gatra-App dashboard with product activity, order chart, daily agenda, calendar and tasks" width="100%">
 
 </div>
 
