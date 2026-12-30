@@ -1,0 +1,59 @@
+.bento-insights { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr); gap: 16px; }
+.bento-insights .card { display: flex; flex-direction: column; gap: 12px; }
+.chart-card .legend { margin: 0; }
+.bar-chart { display: flex; gap: 8px; flex: 1; min-height: 170px; padding-bottom: 22px; }
+.bar-plot { position: relative; flex: 1; display: flex; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 25%); }
+.bar-plot .month { min-width: 0; padding: 0; gap: 2px; }
+.bar-plot .month i { max-width: 8px; }
+
+.share-list, .ranked-list { display: grid; gap: 6px; }
+.share-list button, .ranked-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border: 1px solid transparent; border-radius: 12px; background: none; text-align: left; }
+.share-list button:hover { background: var(--line); }
+.share-list button[aria-pressed=true] { background: #E4E7FD; border-color: var(--blue); color: var(--text); }
+.row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.share-list strong, .ranked-list strong { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.face { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 11px; font-weight: 700; }
+.bento-insights .spotlight-card { background: #1c1c1f; border-color: #1c1c1f; color: #fff; }
+.ranked-list small { color: #b4b4bb; }
+.ranked-list button:hover { background: var(--blue); }
+.ranked-list button:hover small { color: #dfe2ff; }
+.ranked-list b { font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.badge--vip { background: var(--blue); color: #fff; }
+.badge--new { background: #E0F2FE; color: #0369A1; }
+.consumer-table tbody tr, .profile-grid .card { cursor: pointer; }
+.consumer-table tbody tr:hover { background: #FAFAFC; }
+.consumer-table .cell-center { text-align: center; }
+.consumer-table .row-actions { justify-content: center; }
+.alt-location { display: none; }
+@container (max-width: 880px) { .c-category { display: none; } }
+@container (max-width: 820px) { .c-last { display: none; } }
+@container (max-width: 760px) { .c-location { display: none; } .alt-location { display: block; } }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.profile-grid .card { display: flex; flex-direction: column; gap: 10px; }
+.profile-grid .facts { margin: 0; }
+.profile-grid h3, .profile-grid small { overflow-wrap: anywhere; }
+
+#consumer-form { width: min(440px, calc(100% - 24px)); }
+.profile-body { display: flex; flex-direction: column; gap: 14px; }
+.profile-body .face { width: 46px; height: 46px; font-size: 14px; }
+.profile-body .item > .icon-btn { font-size: 18px; }
+.contact { display: grid; gap: 8px; }
+.contact div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.contact dt, .trio dt { font-size: 11px; color: var(--muted); }
+.contact dd { min-width: 0; overflow-wrap: anywhere; text-align: right; font-size: 12px; }
+.contact .btn { padding: 2px 8px; margin-left: 4px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trio div { padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.trio dd { font-weight: 650; font-size: 14px; }
+.orders { display: grid; gap: 8px; }
+.orders li { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.orders div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+dialog label.note { display: flex; }
+
+@media (max-width: 1359px) {
+  .bento-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-card { grid-column: 1 / -1; }
+}
+@media (max-width: 699px) { .bento-insights { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1400px) { .consumer-page, .consumer-page .kpis, .bento-insights { gap: 20px; } }

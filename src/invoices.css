@@ -1,0 +1,49 @@
+.invoices-page .bento-insights { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.invoices-page .chart-card { grid-column: auto; }
+.invoices-page .ranked-list .face { background-clip: border-box; }
+.spotlight-card .count { background: #FCE1E1; color: #D94B4B; }
+.badge--draft { background: var(--line); color: #55565c; }
+search { display: contents; }
+
+.invoice-table .actions { width: 148px; }
+.invoice-table tfoot th, .invoice-table tfoot td { border: 0; font-size: 12px; font-weight: 600; color: var(--text); }
+.due-late { color: #D94B4B; }
+.due-soon { color: #8A6116; }
+.invoice-table .alt-ref, .invoice-table .alt-due { display: none; }
+@container (max-width: 860px) { .c-ref { display: none; } .invoice-table .alt-ref { display: block; } }
+@container (max-width: 720px) { .c-due { display: none; } .invoice-table .alt-due { display: block; } }
+
+#invoice-preview { width: min(640px, calc(100% - 16px)); }
+.invoice-doc { display: flex; flex-direction: column; gap: 18px; font-size: 12px; }
+.invoice-doc header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.invoice-doc header > div { display: flex; flex-direction: column; }
+.invoice-doc header .doc-heading { display: block; text-align: right; }
+.invoice-doc .logo { font-size: 18px; color: var(--blue); }
+.invoice-doc h2 { font-size: 22px; letter-spacing: .06em; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; overflow-wrap: anywhere; }
+.meta dt { font-size: 11px; color: var(--muted); }
+.invoice-doc table th, .invoice-doc table td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+.invoice-doc table th:first-child, .invoice-doc table td:first-child { text-align: left; }
+.sums { display: grid; gap: 4px; width: min(260px, 100%); margin-left: auto; }
+.sums div { display: flex; justify-content: space-between; }
+.invoice-doc h3 { font-size: 12px; font-weight: 600; }
+
+#invoice-form { width: min(560px, calc(100% - 24px)); }
+.line-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 90px 30px; gap: 6px; margin-bottom: 6px; }
+#invoice-form fieldset { border: 0; min-width: 0; }
+#invoice-form legend { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+#toast { position: fixed; inset: auto 20px 20px auto; max-width: min(360px, calc(100% - 40px)); margin: 0; padding: 10px 14px; border: 0; border-radius: 12px; background: #1c1c1f; color: #fff; font-size: 12px; }
+#print-area { display: none; }
+
+@media (max-width: 1199px) { .invoices-page .bento-insights { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1400px) { .invoices-page, .invoices-page .kpis, .invoices-page .bento-insights { gap: 20px; } }
+
+@media print {
+  body.printing { height: auto; overflow: visible; padding: 0; }
+  :root:has(body.printing) { background: #fff; }
+  body.printing > * { display: none !important; }
+  body.printing > #print-area { display: block !important; padding: 8mm; }
+  #print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+[role=tab][aria-selected=true], [role=tab][aria-selected=true]:hover { background: var(--blue); border-color: var(--blue); color: #fff; }

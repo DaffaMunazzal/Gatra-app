@@ -1,0 +1,36 @@
+.ledger-page .bar-plot .month i { background: var(--blue); }
+.ledger-page .bar-plot .month i + i { background: #D9DAE1; }
+.ledger-page .face svg { width: 16px; height: 16px; }
+.ledger-page .share-list .spread-row small { white-space: nowrap; }
+.badge--muted { background: #EAEBF0; color: #55565c; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs small { font-size: 10px; color: inherit; opacity: .7; margin-left: 4px; }
+.balance { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.spotlight-card small { color: #b4b4bb; }
+.settle { height: 5px; border-radius: 5px; background: #3a3a40; overflow: hidden; }
+.settle i { display: block; height: 100%; background: var(--blue); }
+.spotlight-card > .btn { margin-top: auto; padding: 9px; }
+
+.ledger-table tbody tr { cursor: pointer; }
+.ledger-table tbody tr:hover { background: #FAFAFC; }
+.ledger-table .actions { width: 128px; white-space: nowrap; text-align: right; }
+.ledger-table .row-actions { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.ledger-table .item strong, .ledger-table .item small { overflow: hidden; text-overflow: ellipsis; }
+.code { font-variant-numeric: tabular-nums; }
+.sub { display: block; font-size: 11px; }
+.money-in { color: #177245; font-weight: 600; }
+.money-out { color: #C0505A; }
+.alt-type, .alt-method { display: none; }
+@container (max-width: 900px) { .c-method { display: none; } .alt-method { display: block; } }
+@container (max-width: 780px) { .c-type { display: none; } .alt-type { display: block; } }
+
+.receipt-amount { font-size: 30px; font-variant-numeric: tabular-nums; }
+.contact--boxed { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.timeline { list-style: none; display: grid; gap: 10px; font-size: 12px; color: var(--muted); }
+.timeline li::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; border: 2px solid #D9DAE1; }
+.timeline li.done { color: var(--text); }
+.timeline li.done::before { background: var(--blue); border-color: var(--blue); }
+.dialog-actions.wrap { flex-wrap: wrap; }
+
+@media (min-width: 1360px) { .ledger-page .bento-insights { grid-template-columns: minmax(0, 5.5fr) minmax(0, 3fr) minmax(0, 2.5fr); } }
+@media (min-width: 1400px) { .ledger-page, .ledger-page .kpis { gap: 20px; } }

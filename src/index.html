@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealDeck</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="consumers.css">
+  <link rel="stylesheet" href="transactions.css">
+  <link rel="stylesheet" href="invoices.css">
+  <script type="module" src="dashboard.js"></script>
+  <script type="module" src="products.js"></script>
+  <script type="module" src="consumers.js"></script>
+  <script type="module" src="transactions.js"></script>
+  <script type="module" src="invoices.js"></script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="18" rx="3" />
+      <path d="M8 9h8M8 13h5" />
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 24 24">
+      <path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="10" cy="8" r="4" />
+      <path d="M3 20c0-4 3-6 7-6 2 0 3 .500 4 1" />
+      <circle cx="17.500" cy="17.500" r="3" />
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M9 15l1-4 8-8 3 3-8 8z" />
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M16 16l5 5" />
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="16" height="14" rx="3" />
+      <path d="M3 10h16M15 15h6M18 12v6" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z" /></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="m14 5-3 3 2 7 8-8-7-2ZM14 5l-3 3-3-3 3-3 3 3ZM9.5 6.5 4 12l3 6M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" /></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12l5 5 9-10" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" /></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.3 7l8.7 5 8.7-5M7.5 4.27l9 5.15" /></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" /></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4" /></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z" /></symbol>
+    <symbol id="i-package-plus" viewBox="0 0 24 24"><path d="M16 16h6M19 13v6M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14M7.5 4.27l9 5.15M3.29 7 12 12l8.71-5M12 22V12" /></symbol>
+    <symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14M7.5 4.27l9 5.15M3.29 7 12 12l8.71-5M12 22V12" /></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4" /></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42zM7.5 7.5h.01" /></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol>
+    <symbol id="i-pin-off" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1zM2 2l20 20" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4" /></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Sidebar navigation">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 5.500A9 9 0 1 0 17 18.500" stroke="#202124" />
+          <path d="M21 8h-6a4 4 0 0 0 0 8h2" stroke="#4353EB" />
+        </svg>
+        DealDeck
+      </div>
+
+      <nav class="main-nav" lang="id" aria-label="Navigasi utama">
+        <section class="nav-group" aria-labelledby="nav-menu">
+          <p class="nav-title" id="nav-menu">MENU</p>
+          <ul role="list">
+            <li><a href="#dashboard" title="Dashboard"><svg aria-hidden="true"><use href="#i-home" /></svg>Dashboard</a></li>
+            <li><a href="#report" title="Laporan"><svg aria-hidden="true"><use href="#i-chart" /></svg>Laporan</a></li>
+            <li><a href="#products" title="Produk"><svg aria-hidden="true"><use href="#i-package" /></svg>Produk</a></li>
+            <li><a href="#consumer" title="Pelanggan"><svg aria-hidden="true"><use href="#i-users" /></svg>Pelanggan</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" aria-labelledby="nav-financial">
+          <p class="nav-title" id="nav-financial">KEUANGAN</p>
+          <ul role="list">
+            <li><a href="#orders" title="Pesanan"><svg aria-hidden="true"><use href="#i-bag" /></svg>Pesanan</a></li>
+            <li><a href="#invoices" title="Faktur" class="sub"><svg aria-hidden="true"><use href="#i-file" /></svg>Faktur</a></li>
+            <li><a href="#transactions" title="Transaksi"><svg aria-hidden="true"><use href="#i-swap" /></svg>Transaksi</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <nav class="tool-nav" lang="id" aria-label="Alat">
+        <section class="nav-group" aria-labelledby="nav-tools">
+          <p class="nav-title" id="nav-tools">ALAT</p>
+          <ul role="list">
+            <li><a href="#" title="Pengaturan"><svg aria-hidden="true"><use href="#i-gear" /></svg>Pengaturan</a></li>
+            <li><a href="#trash" title="Sampah"><svg aria-hidden="true"><use href="#i-trash" /></svg>Sampah</a></li>
+            <li><a href="#" title="Ulasan"><svg aria-hidden="true"><use href="#i-message" /></svg>Ulasan</a></li>
+            <li><a href="#" title="Bantuan"><svg aria-hidden="true"><use href="#i-help" /></svg>Bantuan</a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="page-header">
+        <div>
+          <h1></h1>
+          <p class="muted subtitle"></p>
+        </div>
+        <div class="tools">
+          <button type="button" class="header-button" aria-label="Search"><svg aria-hidden="true">
+              <use href="#i-search" />
+            </svg></button>
+          <button type="button" class="header-button has-unread" aria-label="Notifications"><svg aria-hidden="true">
+              <use href="#i-bell" />
+            </svg></button>
+          <span class="avatar" aria-hidden="true">FA</span>
+          <div class="who"><strong>Ferra Alexandra</strong><small>Admin store</small></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="page" tabindex="-1">
+        <div class="view report" hidden>
+          <section class="kpis" aria-labelledby="h-kpi-report">
+            <h2 class="sr-only" id="h-kpi-report">Key figures</h2>
+            <article class="card kpi kpi--primary">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-report" />
+                </svg></span><span class="badge badge--success">+2,08%</span>
+              <h3>Total Sales</h3>
+              <div><strong>$612.917</strong><small>Products vs last month</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-cart" />
+                </svg></span><span class="badge badge--success">+12,4%</span>
+              <h3>Total Orders</h3>
+              <div><strong>34.760</strong><small>Orders vs last month</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-user" />
+                </svg></span><span class="badge badge--danger">-2,08%</span>
+              <h3>Visitor</h3>
+              <div><strong>14.987</strong><small>Users vs last month</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg></span><span class="badge badge--success">+12,1%</span>
+              <h3>Total Sold Products</h3>
+              <div><strong>12.987</strong><small>Products vs last month</small></div>
+            </article>
+          </section>
+
+          <section class="card habits" aria-labelledby="h-habits">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="h-habits">Customer Habbits</h2>
+                <p class="muted">Track your customer habbits</p>
+              </div>
+              <label class="sr-only" for="rep-habits-period">Habits period</label><select id="rep-habits-period">
+                <option>This year</option>
+              </select>
+            </div>
+            <ul class="legend">
+              <li class="legend-muted">Seen product</li>
+              <li class="legend-accent">Sales</li>
+            </ul>
+            <figure class="chart">
+              <figcaption class="sr-only"></figcaption>
+              <div class="y" aria-hidden="true">
+                <span>60K</span><span>40K</span><span>20K</span><span>10K</span><span>0K</span></div>
+              <div class="plot">
+                <div class="tip" aria-live="polite"></div>
+              </div>
+            </figure>
+          </section>
+
+          <section class="card stats" aria-labelledby="h-stats">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="h-stats">Product Statistic</h2>
+                <p class="muted">Track your product sales</p>
+              </div>
+              <label class="sr-only" for="rep-statistic-period">Statistic period</label><select
+                id="rep-statistic-period">
+                <option>Today</option>
+              </select>
+            </div>
+            <figure class="rings">
+              <figcaption class="sr-only">Rings show sales by category. The table below lists the figures.</figcaption>
+              <svg viewBox="0 0 140 140" role="img" aria-label="Product sales by category">
+                <!-- pathLength 360: dash values are degrees. Track runs 3 o'clock to 12 o'clock. -->
+                <g class="track">
+                  <circle cx="70" cy="70" r="64" pathLength="360" stroke-dasharray="270 360" />
+                  <circle cx="70" cy="70" r="50" pathLength="360" stroke-dasharray="270 360" />
+                  <circle cx="70" cy="70" r="36" pathLength="360" stroke-dasharray="270 360" />
+                </g>
+                <circle cx="70" cy="70" r="64" pathLength="360" stroke="#4353EB" stroke-dasharray="180 360"
+                  transform="rotate(90 70 70)" />
+                <circle cx="70" cy="70" r="50" pathLength="360" stroke="#4353EB" stroke-dasharray="145 360"
+                  transform="rotate(125 70 70)" />
+                <circle cx="70" cy="70" r="36" pathLength="360" stroke="#F4474B" stroke-dasharray="90 360"
+                  transform="rotate(180 70 70)" />
+              </svg>
+              <div class="total"><strong>9.829</strong><small>Products Sales</small><span
+                  class="badge badge--success">+5,34%</span></div>
+            </figure>
+            <table>
+              <caption class="sr-only">Sales by category</caption>
+              <thead class="sr-only">
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Units sold</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><svg aria-hidden="true">
+                      <use href="#i-chip" />
+                    </svg>Electronic</th>
+                  <td>2.487</td>
+                  <td><span class="badge badge--success">+1,8%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><svg aria-hidden="true">
+                      <use href="#i-game" />
+                    </svg>Games</th>
+                  <td>1.828</td>
+                  <td><span class="badge badge--success">+2,3%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><svg aria-hidden="true">
+                      <use href="#i-lamp" />
+                    </svg>Furniture</th>
+                  <td>1.463</td>
+                  <td><span class="badge badge--danger">-1,04%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card growth" aria-labelledby="h-growth">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="h-growth">Customer Growth</h2>
+                <p class="muted">Track customer by locations</p>
+              </div>
+              <label class="sr-only" for="rep-growth-period">Growth period</label><select id="rep-growth-period">
+                <option>Today</option>
+              </select>
+            </div>
+            <figure class="growth-body">
+              <figcaption class="sr-only">Customers by location. Counts shown: 2.417, 2.281, 812 and 287. Relative bars:
+                United States 80%, Germany 60%, Australia 50%, France 35%.</figcaption>
+              <div class="bubbles" aria-hidden="true"><span class="bubble--xl">2.417</span><span
+                  class="bubble--xs">287</span><span class="bubble--lg">2.281</span><span class="bubble--sm">812</span>
+              </div>
+              <ul class="countries">
+                <li><svg viewBox="0 0 18 18" class="flag" aria-hidden="true">
+                    <path fill="#fff" d="M0 0h18v18H0z" />
+                    <path stroke="#c8364a" stroke-width="2" d="M0 3h18M0 7h18M0 11h18M0 15h18" />
+                    <path fill="#31447e" d="M0 0h9v9H0z" />
+                  </svg>
+                  <div>United States<i style="--v:80%" role="progressbar" aria-label="United States" aria-valuemin="0"
+                      aria-valuemax="100" aria-valuenow="80"></i></div>
+                </li>
+                <li><svg viewBox="0 0 18 18" class="flag" aria-hidden="true">
+                    <path fill="#222" d="M0 0h18v6H0z" />
+                    <path fill="#d33" d="M0 6h18v6H0z" />
+                    <path fill="#f6c945" d="M0 12h18v6H0z" />
+                  </svg>
+                  <div>Germany<i style="--v:60%" role="progressbar" aria-label="Germany" aria-valuemin="0"
+                      aria-valuemax="100" aria-valuenow="60"></i></div>
+                </li>
+                <li><svg viewBox="0 0 18 18" class="flag" aria-hidden="true">
+                    <path fill="#24356f" d="M0 0h18v18H0z" />
+                    <path stroke="#fff" d="M0 0l9 7M9 0L0 7" />
+                    <path stroke="#d33" d="M4.500 0v7M0 3.500h9" />
+                    <g fill="#fff">
+                      <circle cx="5" cy="13" r="1.500" />
+                      <circle cx="13" cy="5" r="1" />
+                      <circle cx="12" cy="12" r="1" />
+                    </g>
+                  </svg>
+                  <div>Australia<i style="--v:50%" role="progressbar" aria-label="Australia" aria-valuemin="0"
+                      aria-valuemax="100" aria-valuenow="50"></i></div>
+                </li>
+                <li><svg viewBox="0 0 18 18" class="flag" aria-hidden="true">
+                    <path fill="#2a4a9c" d="M0 0h6v18H0z" />
+                    <path fill="#fff" d="M6 0h6v18H6z" />
+                    <path fill="#d8404a" d="M12 0h6v18h-6z" />
+                  </svg>
+                  <div>France<i style="--v:35%" role="progressbar" aria-label="France" aria-valuemin="0"
+                      aria-valuemax="100" aria-valuenow="35"></i></div>
+                </li>
+              </ul>
+            </figure>
+          </section>
+        </div>
+
+        <div class="view dash">
+          <p class="sr-only dash-status" role="status"></p>
+          <div class="dash-column">
+            <section class="latest-wrap" aria-labelledby="h-latest">
+              <div class="card-head"><h2 class="card-title" id="h-latest">Aktivitas Produk Terbaru</h2><div class="head-actions"><div class="segmented" role="group" aria-label="Periode omzet"><button type="button" data-set="revenue" data-value="week" aria-pressed="true">Mingguan</button><button type="button" data-set="revenue" data-value="month" aria-pressed="false">Bulanan</button></div><a class="text-link" href="#products">Lihat Semua →</a></div></div>
+              <div class="latest"></div>
+            </section>
+
+            <div class="dash-split-wrap">
+              <div class="dash-split">
+                <section class="card activity" aria-labelledby="h-orders">
+                  <div class="card-head"><h2 class="card-title" id="h-orders">Aktivitas Pesanan &amp; Omzet</h2><label class="sr-only" for="dash-range">Rentang waktu</label><select id="dash-range"><option value="week">Mingguan</option><option value="month">Bulanan</option></select></div>
+                  <div><div class="segmented" role="group" aria-label="Metrik"><button type="button" data-set="metric" data-value="orders" aria-pressed="true">Pesanan</button><button type="button" data-set="metric" data-value="revenue" aria-pressed="false">Omzet</button><button type="button" data-set="metric" data-value="both" aria-pressed="false">Bandingkan</button></div></div>
+                  <p class="muted trend"></p>
+                  <ul class="legend chart-legend" hidden><li class="legend-accent">Omzet</li><li class="legend-muted">Pesanan</li></ul>
+                  <figure class="bar-chart-box">
+                    <figcaption class="sr-only bars-summary"></figcaption>
+                    <div class="axis axis-left" aria-hidden="true"></div>
+                    <div class="bars"><div class="tip bars-tip" aria-live="polite"></div></div>
+                    <div class="axis axis-right" aria-hidden="true" hidden></div>
+                  </figure>
+                </section>
+                <section class="card" aria-labelledby="h-schedule">
+                  <div class="card-head"><h2 class="card-title" id="h-schedule">Agenda Harian</h2><button type="button" class="btn" data-act="agenda-new" data-id="new">+ Agenda</button></div>
+                  <ul class="agenda"></ul>
+                </section>
+              </div>
+            </div>
+
+            <section aria-labelledby="h-stock">
+              <div class="card-head"><h2 class="card-title" id="h-stock">Progres Restock</h2><div class="head-actions"><label class="sr-only" for="dash-restock-filter">Status restock</label><select id="dash-restock-filter"><option>Aktif</option><option>Selesai</option><option>Semua</option></select><a class="text-link" href="#products">Kelola di Produk →</a></div></div>
+              <ul class="restock-list"></ul>
+            </section>
+          </div>
+
+          <div class="dash-column">
+            <section class="card calendar" aria-labelledby="h-calendar">
+              <h2 class="sr-only" id="h-calendar">Kalender</h2>
+              <div class="segmented" role="tablist" aria-label="Tampilan kalender"><button type="button" role="tab" id="tab-month" data-set="calTab" data-value="month" aria-controls="cal-month" aria-selected="true">Bulan</button><button type="button" role="tab" id="tab-marked" data-set="calTab" data-value="marked" aria-controls="cal-marked" aria-selected="false">Ditandai</button></div>
+              <div id="cal-month" role="tabpanel" aria-labelledby="tab-month">
+                <div class="cal-head"><button type="button" data-step="-1" aria-label="Bulan sebelumnya"><svg aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                  <h3 class="cal-title" aria-live="polite"></h3><button type="button" class="cal-today" data-act="today" data-id="today">Hari Ini</button>
+                  <button type="button" data-step="1" aria-label="Bulan berikutnya"><svg aria-hidden="true"><use href="#i-chevron" /></svg></button></div>
+                <div class="days"></div>
+              </div>
+              <div id="cal-marked" role="tabpanel" aria-labelledby="tab-marked" hidden><ul class="marked-list"></ul></div>
+            </section>
+
+            <section class="card" aria-labelledby="h-tasks">
+              <div class="card-head"><h2 class="card-title" id="h-tasks">Tugas</h2><div class="head-actions"><button type="button" class="btn" data-act="task-all" data-id="all">Lihat Semua</button><button type="button" class="btn btn--primary" data-act="task-new" data-id="new">+ Tugas</button></div></div>
+              <ul class="task-card"></ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="view orders-page" hidden>
+          <section class="card placeholder" aria-labelledby="h-orders-page">
+            <h2 class="card-title" id="h-orders-page">Halaman Pesanan sedang disiapkan</h2>
+            <p>Pesanan akan dipisahkan dari Transaksi: di sini pesanan pelanggan dan fakturnya dikelola bersama.</p>
+            <p><a class="text-link" href="#invoices">Buka Faktur →</a></p>
+          </section>
+        </div>
+
+        <div class="view trash-page" hidden>
+          <section class="card placeholder" aria-labelledby="h-trash-page">
+            <h2 class="card-title" id="h-trash-page">Sampah sedang disiapkan</h2>
+            <p>Data penting yang dihapus akan disimpan di sini selama 30 hari, lalu dihapus permanen secara otomatis.</p>
+            <p class="muted">Saat ini penghapusan masih langsung permanen.</p>
+          </section>
+        </div>
+        <div class="view catalog-page" hidden>
+          <section class="kpis" aria-labelledby="h-kpi-inventory">
+            <h2 class="sr-only" id="h-kpi-inventory">Inventory summary</h2>
+            <article class="card kpi kpi--primary">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-box" />
+                </svg></span><span class="badge badge--success">+8.4%</span>
+              <h3>Total Products</h3>
+              <div><strong data-kpi="total"></strong><small>Items in catalog</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-cart" />
+                </svg></span><span class="badge badge--success">+4.2%</span>
+              <h3>In Stock</h3>
+              <div><strong data-kpi="in"></strong><small>Ready to sell</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-report" />
+                </svg></span><span class="badge badge--warning">Warning</span>
+              <h3>Low Stock</h3>
+              <div><strong data-kpi="low"></strong><small>Below min threshold</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg></span><span class="badge badge--danger">-2 items</span>
+              <h3>Out of Stock</h3>
+              <div><strong data-kpi="out"></strong><small>Needs restock</small></div>
+            </article>
+          </section>
+
+          <section class="card data-card" aria-labelledby="h-list-catalog">
+            <h2 class="sr-only" id="h-list-catalog">Catalog</h2>
+            <p class="sr-only" role="status" data-status></p>
+            <div class="toolbar">
+              <search><label class="sr-only" for="prod-q">Search product name or SKU</label><input id="prod-q"
+                  type="search" name="q" placeholder="Search product name or SKU..."></search>
+              <label class="sr-only" for="prod-category">Category</label><select id="prod-category" name="category">
+                <option value="All">All Categories</option>
+                <option>Electronic</option>
+                <option>Games</option>
+                <option>Furniture</option>
+              </select>
+              <label class="sr-only" for="prod-status">Stock status</label><select id="prod-status" name="status">
+                <option value="All">All Status</option>
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+              <label class="sr-only" for="prod-sort">Sort by</label><select id="prod-sort" name="sort">
+                <option value="name-asc">Name A–Z</option>
+                <option value="name-desc">Name Z–A</option>
+                <option value="price-asc">Price: low first</option>
+                <option value="price-desc">Price: high first</option>
+                <option value="stock-asc">Stock: low first</option>
+                <option value="stock-desc">Stock: high first</option>
+              </select>
+              <div class="toolbar-end">
+                <button type="button" class="icon-btn" data-view="table" aria-pressed="true" aria-label="Table view"
+                  title="Table view"><svg aria-hidden="true">
+                    <use href="#i-rows" />
+                  </svg></button>
+                <button type="button" class="icon-btn" data-view="grid" aria-pressed="false" aria-label="Grid view"
+                  title="Grid view"><svg aria-hidden="true">
+                    <use href="#i-grid" />
+                  </svg></button>
+                <button type="button" class="btn" data-act="export" data-id="export"><svg aria-hidden="true">
+                    <use href="#i-download" />
+                  </svg>Export</button>
+                <button type="button" class="btn btn--primary" data-act="add" data-id="add"><svg aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>Add Product</button>
+              </div>
+            </div>
+            <div class="bulk" hidden>
+              <strong></strong>
+              <label class="sr-only" for="prod-bulk-status">Set status of selected</label><select id="prod-bulk-status"
+                name="bulk-status">
+                <option value="">Set Status</option>
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+              <button type="button" class="btn btn--danger" data-act="bulk-delete" data-id="bulk">Delete
+                Selected</button>
+            </div>
+            <div class="results"></div>
+            <div class="pager"></div>
+          </section>
+        </div>
+        <div class="view consumer-page" hidden>
+          <section class="kpis" aria-labelledby="h-kpi-consumer">
+            <h2 class="sr-only" id="h-kpi-consumer">Consumer summary</h2>
+            <article class="card kpi kpi--primary">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-users" />
+                </svg></span><span class="badge badge--success">+11.2%</span>
+              <h3>Total Consumers</h3>
+              <div><strong data-kpi="total"></strong><small>Registered buyers</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-user" />
+                </svg></span><span class="badge badge--success">+6.4%</span>
+              <h3>Active Buyers</h3>
+              <div><strong data-kpi="active"></strong><small>Purchased in last 30 days</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-report" />
+                </svg></span><span class="badge badge--info">+4.1%</span>
+              <h3>Repeat Rate</h3>
+              <div><strong data-kpi="repeat"></strong><small>Returning customers</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-cart" />
+                </svg></span><span class="badge badge--success">+3.8%</span>
+              <h3>Avg. Spend</h3>
+              <div><strong data-kpi="spend"></strong><small>Lifetime value per buyer</small></div>
+            </article>
+          </section>
+
+          <section class="bento-insights" aria-labelledby="h-in-consumer">
+            <h2 class="sr-only" id="h-in-consumer">Buyer insights</h2>
+            <section class="card chart-card" aria-labelledby="h-retention">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="h-retention">Buyer Retention</h3>
+                  <p class="muted">New vs returning buyers</p>
+                </div>
+                <label class="sr-only" for="cons-period">Retention period</label><select id="cons-period" name="period">
+                  <option value="12">This year</option>
+                  <option value="6">Last 6 months</option>
+                </select>
+              </div>
+              <ul class="legend">
+                <li class="legend-muted">New</li>
+                <li class="legend-accent">Returning</li>
+              </ul>
+              <figure class="bar-chart">
+                <figcaption class="sr-only"></figcaption>
+                <div class="y" aria-hidden="true">
+                  <span>140</span><span>105</span><span>70</span><span>35</span><span>0</span></div>
+                <div class="bar-plot">
+                  <div class="tip" aria-live="polite"></div>
+                </div>
+              </figure>
+            </section>
+            <section class="card" aria-labelledby="h-locations">
+              <div>
+                <h3 class="card-title" id="h-locations">Top Locations</h3>
+                <p class="muted">Select to filter the directory</p>
+              </div>
+              <ul class="share-list"></ul>
+            </section>
+            <section class="card spotlight-card" aria-labelledby="h-spenders">
+              <div class="card-head">
+                <h3 class="card-title" id="h-spenders">Top Spenders</h3><span class="badge badge--vip">VIP Tier</span>
+              </div>
+              <ul class="ranked-list"></ul>
+            </section>
+          </section>
+
+          <section class="card data-card" aria-labelledby="h-list-directory">
+            <h2 class="sr-only" id="h-list-directory">Consumer directory</h2>
+            <p class="sr-only" role="status" data-status></p>
+            <div class="toolbar">
+              <search><label class="sr-only" for="cons-q">Search name, email, or city</label><input id="cons-q"
+                  type="search" name="q" placeholder="Search name, email, or city..."></search>
+              <label class="sr-only" for="cons-segment">Segment</label><select id="cons-segment" name="segment">
+                <option value="All">All Segments</option>
+                <option>VIP</option>
+                <option>Regular</option>
+                <option>New</option>
+                <option>At Risk</option>
+              </select>
+              <label class="sr-only" for="cons-country">Location</label><select id="cons-country" name="country">
+                <option value="All">All Locations</option>
+                <option>United States</option>
+                <option>Germany</option>
+                <option>Australia</option>
+                <option>France</option>
+              </select>
+              <label class="sr-only" for="cons-sort">Sort by</label><select id="cons-sort" name="sort">
+                <option value="spent">Highest Spend</option>
+                <option value="orders">Most Orders</option>
+                <option value="newest">Newest</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              <div class="toolbar-end">
+                <button type="button" class="icon-btn" data-view="table" aria-pressed="true" aria-label="Table view"
+                  title="Table view"><svg aria-hidden="true">
+                    <use href="#i-rows" />
+                  </svg></button>
+                <button type="button" class="icon-btn" data-view="cards" aria-pressed="false" aria-label="Card view"
+                  title="Card view"><svg aria-hidden="true">
+                    <use href="#i-grid" />
+                  </svg></button>
+                <button type="button" class="btn" data-act="export" data-id="export"><svg aria-hidden="true">
+                    <use href="#i-download" />
+                  </svg>Export</button>
+                <button type="button" class="btn btn--primary" data-act="add" data-id="add"><svg aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>Add Consumer</button>
+              </div>
+            </div>
+            <div class="bulk" hidden>
+              <strong></strong>
+              <label class="sr-only" for="cons-bulk-segment">Assign segment to selected</label><select
+                id="cons-bulk-segment" name="bulk-segment">
+                <option value="">Assign Segment</option>
+                <option>VIP</option>
+                <option>Regular</option>
+                <option>New</option>
+                <option>At Risk</option>
+              </select>
+              <button type="button" class="btn" data-act="export-selected" data-id="bulk">Export Selected</button>
+              <button type="button" class="btn btn--danger" data-act="bulk-delete" data-id="bulk">Delete
+                Selected</button>
+            </div>
+            <div class="results"></div>
+            <div class="pager"></div>
+          </section>
+        </div>
+        <div class="view ledger-page" hidden>
+          <section class="kpis" aria-labelledby="h-kpi-finance">
+            <h2 class="sr-only" id="h-kpi-finance">Financial summary</h2>
+            <article class="card kpi kpi--primary">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-cart" />
+                </svg></span><span class="badge badge--success">+14.2%</span>
+              <h3>Gross Volume</h3>
+              <div><strong data-kpi="gross"></strong><small>Incoming sales payments</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg></span><span class="badge badge--warning">-3.1%</span>
+              <h3>Total Expenses</h3>
+              <div><strong data-kpi="expenses"></strong><small>Supplier &amp; restock costs</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-report" />
+                </svg></span><span class="badge badge--success">+18.6%</span>
+              <h3>Net Cash Flow</h3>
+              <div><strong data-kpi="net"></strong><small>After payouts &amp; refunds</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-box" />
+                </svg></span><span class="badge badge--warning pending-count"></span>
+              <h3>Pending Amount</h3>
+              <div><strong data-kpi="pending"></strong><small>Awaiting settlement</small></div>
+            </article>
+          </section>
+
+          <section class="bento-insights" aria-labelledby="h-in-ledger">
+            <h2 class="sr-only" id="h-in-ledger">Financial insights</h2>
+            <section class="card chart-card" aria-labelledby="h-cash">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="h-cash">Cash Flow Overview</h3>
+                  <p class="muted">Income vs expenses</p>
+                </div>
+                <label class="sr-only" for="tx-period">Cash flow period</label><select id="tx-period" name="period">
+                  <option value="12">This year</option>
+                  <option value="6">Last 6 months</option>
+                </select>
+              </div>
+              <ul class="legend">
+                <li class="legend-accent">Income</li>
+                <li class="legend-muted">Expenses</li>
+              </ul>
+              <figure class="bar-chart">
+                <figcaption class="sr-only"></figcaption>
+                <div class="y" aria-hidden="true"></div>
+                <div class="bar-plot">
+                  <div class="tip" aria-live="polite"></div>
+                </div>
+              </figure>
+            </section>
+            <section class="card" aria-labelledby="h-methods">
+              <div>
+                <h3 class="card-title" id="h-methods">Payment Methods</h3>
+                <p class="muted">Select to filter the ledger</p>
+              </div>
+              <ul class="share-list"></ul>
+            </section>
+            <section class="card spotlight-card" aria-labelledby="h-payout">
+              <div class="card-head">
+                <h3 class="card-title" id="h-payout">Payout Balance</h3><span class="badge badge--vip">Settlement</span>
+              </div>
+              <div>
+                <p class="balance"></p><small>Available balance</small>
+              </div>
+              <small class="clearing"></small>
+              <div class="settle" role="progressbar" aria-label="Settled share of incoming volume" aria-valuemin="0"
+                aria-valuemax="100"><i></i></div>
+              <small class="settle-label"></small>
+              <button type="button" class="btn btn--primary" data-act="add" data-id="payout">Record Transaction</button>
+            </section>
+          </section>
+
+          <section class="card data-card" aria-labelledby="h-list-ledger">
+            <h2 class="sr-only" id="h-list-ledger">Transaction ledger</h2>
+            <p class="sr-only" role="status" data-status></p>
+            <div class="tabs" role="tablist" aria-label="Transaction type"><button type="button" role="tab" class="btn"
+                aria-controls="tx-list" data-type="All">All<small></small></button><button type="button" role="tab"
+                class="btn" aria-controls="tx-list" data-type="Income">Income<small></small></button><button
+                type="button" role="tab" class="btn" aria-controls="tx-list"
+                data-type="Expense">Expense<small></small></button><button type="button" role="tab" class="btn"
+                aria-controls="tx-list" data-type="Refund">Refund<small></small></button></div>
+            <div class="toolbar">
+              <search><label class="sr-only" for="tx-q">Search TX ID, name, or invoice ref</label><input id="tx-q"
+                  type="search" name="q" placeholder="Search TX ID, name, or invoice ref..."></search>
+              <label class="sr-only" for="tx-status">Status</label><select id="tx-status" name="status">
+                <option value="All">All Status</option>
+                <option>Completed</option>
+                <option>Pending</option>
+                <option>Failed</option>
+                <option>Refunded</option>
+              </select>
+              <label class="sr-only" for="tx-method">Payment method</label><select id="tx-method" name="method">
+                <option value="All">All Methods</option>
+                <option>Credit Card</option>
+                <option>Bank Transfer</option>
+                <option>E-Wallet</option>
+                <option>Store Credit</option>
+              </select>
+              <label class="sr-only" for="tx-sort">Sort by</label><select id="tx-sort" name="sort">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="high">Highest Amount</option>
+                <option value="low">Lowest Amount</option>
+              </select>
+              <div class="toolbar-end">
+                <button type="button" class="btn" data-act="export" data-id="export"><svg aria-hidden="true">
+                    <use href="#i-download" />
+                  </svg>Export</button>
+                <button type="button" class="btn btn--primary" data-act="add" data-id="add"><svg aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>Record Transaction</button>
+              </div>
+            </div>
+            <div class="bulk" hidden>
+              <strong></strong>
+              <button type="button" class="btn" data-act="bulk-complete" data-id="bulk">Mark Completed</button>
+              <button type="button" class="btn" data-act="export-selected" data-id="bulk">Export Selected</button>
+              <button type="button" class="btn btn--danger" data-act="bulk-delete" data-id="bulk">Delete
+                Selected</button>
+            </div>
+            <div class="results" id="tx-list" role="tabpanel" aria-label="Transactions"></div>
+            <div class="pager"></div>
+          </section>
+        </div>
+        <div class="view invoices-page" hidden>
+          <section class="kpis" aria-labelledby="h-kpi-invoice">
+            <h2 class="sr-only" id="h-kpi-invoice">Invoice summary</h2>
+            <article class="card kpi kpi--primary">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-report" />
+                </svg></span><span class="badge badge--success">+12.8%</span>
+              <h3>Total Invoiced</h3>
+              <div><strong data-kpi="invoiced"></strong><small>Issued billing volume</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-cart" />
+                </svg></span><span class="badge badge--success" data-count="paid"></span>
+              <h3>Paid</h3>
+              <div><strong data-kpi="paid"></strong><small>Collected &amp; settled</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg></span><span class="badge badge--info" data-count="sent"></span>
+              <h3>Pending / Sent</h3>
+              <div><strong data-kpi="sent"></strong><small>Awaiting payment</small></div>
+            </article>
+            <article class="card kpi">
+              <span class="kpi-icon"><svg aria-hidden="true">
+                  <use href="#i-bell" />
+                </svg></span><span class="badge badge--danger" data-count="overdue"></span>
+              <h3>Overdue</h3>
+              <div><strong data-kpi="overdue"></strong><small>Needs follow-up</small></div>
+            </article>
+          </section>
+
+          <section class="bento-insights" aria-labelledby="h-in-invoice">
+            <h2 class="sr-only" id="h-in-invoice">Collection insights</h2>
+            <section class="card chart-card" aria-labelledby="h-collect">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="h-collect">Collection Overview</h3>
+                  <p class="muted">Invoiced vs collected</p>
+                </div>
+                <label class="sr-only" for="inv-period">Collection period</label><select id="inv-period" name="period">
+                  <option value="12">This year</option>
+                  <option value="6">Last 6 months</option>
+                </select>
+              </div>
+              <ul class="legend">
+                <li class="legend-muted">Invoiced</li>
+                <li class="legend-accent">Collected</li>
+              </ul>
+              <figure class="bar-chart">
+                <figcaption class="sr-only"></figcaption>
+                <div class="y" aria-hidden="true"></div>
+                <div class="bar-plot">
+                  <div class="tip" aria-live="polite"></div>
+                </div>
+              </figure>
+            </section>
+            <section class="card spotlight-card" aria-labelledby="h-due">
+              <div class="card-head">
+                <h3 class="card-title" id="h-due">Due &amp; Overdue</h3><span class="badge count due-count"></span>
+              </div>
+              <ul class="ranked-list"></ul>
+              <button type="button" class="btn btn--primary" data-act="add" data-id="due">+ Create Invoice</button>
+            </section>
+          </section>
+
+          <section class="card data-card" aria-labelledby="h-list-invoices">
+            <h2 class="sr-only" id="h-list-invoices">Invoice directory</h2>
+            <p class="sr-only" role="status" data-status></p>
+            <div class="tabs" role="tablist" aria-label="Invoice status"><button type="button" role="tab" class="btn"
+                data-status="All" aria-controls="invoice-list">All<small></small></button><button type="button"
+                role="tab" class="btn" data-status="Paid"
+                aria-controls="invoice-list">Paid<small></small></button><button type="button" role="tab" class="btn"
+                data-status="Sent" aria-controls="invoice-list">Sent<small></small></button><button type="button"
+                role="tab" class="btn" data-status="Overdue"
+                aria-controls="invoice-list">Overdue<small></small></button><button type="button" role="tab" class="btn"
+                data-status="Draft" aria-controls="invoice-list">Draft<small></small></button></div>
+            <div class="toolbar">
+              <search><label class="sr-only" for="inv-q">Search invoice ID, party, email, or TX ref</label><input
+                  id="inv-q" type="search" name="q" placeholder="Search invoice ID, party, email, or TX ref...">
+              </search>
+              <label class="sr-only" for="inv-type">Invoice type</label><select id="inv-type" name="type">
+                <option value="All">All Types</option>
+                <option>Customer Sale</option>
+                <option>Supplier Purchase</option>
+              </select>
+              <label class="sr-only" for="inv-sort">Sort by</label><select id="inv-sort" name="sort">
+                <option value="newest">Newest</option>
+                <option value="due">Due Soonest</option>
+                <option value="high">Highest Amount</option>
+                <option value="low">Lowest Amount</option>
+              </select>
+              <div class="toolbar-end">
+                <button type="button" class="btn" data-act="export" data-id="export"><svg aria-hidden="true">
+                    <use href="#i-download" />
+                  </svg>Export</button>
+                <button type="button" class="btn btn--primary" data-act="add" data-id="add"><svg aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>Create Invoice</button>
+              </div>
+            </div>
+            <div class="bulk" hidden>
+              <strong></strong>
+              <button type="button" class="btn" data-act="bulk-pay" data-id="bulk">Mark as Paid</button>
+              <button type="button" class="btn" data-act="bulk-remind" data-id="bulk">Send Reminder</button>
+              <button type="button" class="btn" data-act="export-selected" data-id="bulk">Export Selected</button>
+              <button type="button" class="btn btn--danger" data-act="bulk-delete" data-id="bulk">Delete
+                Selected</button>
+            </div>
+            <div class="results" id="invoice-list" role="tabpanel" aria-label="Invoices"></div>
+            <div class="pager"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editor" class="drawer" aria-labelledby="editor-title">
+    <form method="dialog" novalidate>
+      <h2 class="dialog-title" id="editor-title">Add Product</h2>
+      <fieldset class="form-group">
+        <legend class="sr-only">Product details</legend>
+        <label class="field-full" for="editor-name">Product Name<input id="editor-name" name="name" required
+            maxlength="80"></label>
+        <label for="editor-sku">SKU<input id="editor-sku" name="sku" required maxlength="20" pattern=".*\S.*"></label>
+        <label for="editor-category">Category<select id="editor-category" name="category">
+            <option>Electronic</option>
+            <option>Games</option>
+            <option>Furniture</option>
+          </select></label>
+        <label class="field-full" for="editor-supplier">Supplier<input id="editor-supplier" name="supplier" required
+            maxlength="80" pattern=".*\S.*"></label>
+        <label for="editor-price">Price ($)<input id="editor-price" name="price" type="number" min="0" step="0.01"
+            required></label>
+        <label for="editor-stock">Current Stock<input id="editor-stock" name="stock" type="number" min="0" step="1"
+            required></label>
+        <label for="editor-threshold">Low-Stock Threshold<input id="editor-threshold" name="threshold" type="number"
+            min="0" step="1" required></label>
+        <p class="muted field-full">Ratings are filled in from verified customer reviews, which will be moderated in the
+          Feedback tab.</p>
+        <label class="field-full" for="editor-description">Description<textarea id="editor-description"
+            name="description" rows="3" maxlength="500"></textarea></label>
+      </fieldset>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Cancel</button><button
+          type="submit" class="btn btn--primary" value="save">Save Product</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="restock" aria-labelledby="restock-title">
+    <form method="dialog">
+      <h2 class="dialog-title" id="restock-title">Quick Restock</h2>
+      <p class="muted field-full"></p>
+      <fieldset class="form-group">
+        <legend class="sr-only">Stock quantity</legend>
+        <div class="stepper field-full"><button type="button" class="icon-btn" data-step="-1"
+            aria-label="Decrease">−</button><label class="sr-only" for="restock-qty">New stock quantity</label><input
+            id="restock-qty" type="number" min="0" step="1" required><button type="button" class="icon-btn"
+            data-step="1" aria-label="Increase">+</button></div>
+      </fieldset>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Cancel</button><button
+          type="submit" class="btn btn--primary" value="save">Update Stock</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 class="dialog-title" id="confirm-title">Delete product</h2>
+      <p class="muted field-full"></p>
+      <div class="dialog-actions field-full"><button type="submit" class="btn" value="cancel">Cancel</button><button
+          type="submit" class="btn btn--danger" value="delete">Delete</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile" class="drawer" aria-labelledby="profile-title">
+    <div class="profile-body"></div>
+  </dialog>
+
+  <dialog id="consumer-form" aria-labelledby="consumer-form-title">
+    <form method="dialog" novalidate>
+      <h2 class="dialog-title" id="consumer-form-title">Add Consumer</h2>
+      <fieldset class="form-group">
+        <legend class="sr-only">Consumer details</legend>
+        <label class="field-full" for="consumer-form-name">Full Name<input id="consumer-form-name" name="name" required
+            maxlength="80" pattern=".*\S.*"></label>
+        <label for="consumer-form-email">Email<input id="consumer-form-email" name="email" type="email" required
+            maxlength="120"></label>
+        <label for="consumer-form-phone">Phone<input id="consumer-form-phone" name="phone" type="tel"
+            maxlength="30"></label>
+        <label for="consumer-form-country">Country<select id="consumer-form-country" name="country">
+            <option>United States</option>
+            <option>Germany</option>
+            <option>Australia</option>
+            <option>France</option>
+          </select></label>
+        <label for="consumer-form-city">City<input id="consumer-form-city" name="city" required maxlength="60"
+            pattern=".*\S.*"></label>
+        <label for="consumer-form-segment">Segment<select id="consumer-form-segment" name="segment">
+            <option>VIP</option>
+            <option>Regular</option>
+            <option>New</option>
+            <option>At Risk</option>
+          </select></label>
+        <label for="consumer-form-category">Favorite Category<select id="consumer-form-category" name="category">
+            <option>Electronic</option>
+            <option>Games</option>
+            <option>Furniture</option>
+          </select></label>
+        <label class="field-full" for="consumer-form-notes">Notes<textarea id="consumer-form-notes" name="notes"
+            rows="3" maxlength="500"></textarea></label>
+      </fieldset>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Cancel</button><button
+          type="submit" class="btn btn--primary" value="save">Save Consumer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="consumer-confirm" aria-labelledby="consumer-confirm-title">
+    <form method="dialog">
+      <h2 class="dialog-title" id="consumer-confirm-title">Delete consumer</h2>
+      <p class="muted field-full"></p>
+      <div class="dialog-actions field-full"><button type="submit" class="btn" value="cancel">Cancel</button><button
+          type="submit" class="btn btn--danger" value="delete">Delete</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="receipt" class="drawer" aria-labelledby="receipt-title">
+    <div class="profile-body"></div>
+  </dialog>
+
+  <dialog id="tx-form" aria-labelledby="tx-form-title">
+    <form method="dialog" novalidate>
+      <h2 class="dialog-title" id="tx-form-title">Record Transaction</h2>
+      <fieldset class="form-group">
+        <legend class="sr-only">Transaction details</legend>
+        <label for="tx-form-type">Type<select id="tx-form-type" name="type">
+            <option>Income</option>
+            <option>Expense</option>
+            <option>Refund</option>
+          </select></label>
+        <label for="tx-form-status">Status<select id="tx-form-status" name="status">
+            <option>Completed</option>
+            <option>Pending</option>
+            <option>Failed</option>
+            <option>Refunded</option>
+          </select></label>
+        <label class="field-full" for="tx-form-party">Party Name<input id="tx-form-party" name="party" list="parties"
+            required maxlength="80" pattern=".*\S.*"></label>
+        <label for="tx-form-ref">Invoice / Order Ref<input id="tx-form-ref" name="ref" maxlength="30"
+            placeholder="INV-1053"></label>
+        <label for="tx-form-category">Category<select id="tx-form-category" name="category">
+            <option>Electronic</option>
+            <option>Games</option>
+            <option>Furniture</option>
+          </select></label>
+        <label class="field-full" for="tx-form-method">Payment Method<select id="tx-form-method" name="method">
+            <option>Credit Card</option>
+            <option>Bank Transfer</option>
+            <option>E-Wallet</option>
+            <option>Store Credit</option>
+          </select></label>
+        <label for="tx-form-amount">Amount ($)<input id="tx-form-amount" name="amount" type="number" min="0.01"
+            step="0.01" required></label>
+        <label for="tx-form-fee">Processing Fee ($)<input id="tx-form-fee" name="fee" type="number" min="0"
+            step="0.01"></label>
+        <label class="field-full" for="tx-form-date">Date<input id="tx-form-date" name="date" type="date"
+            required></label>
+        <label class="field-full" for="tx-form-notes">Notes<textarea id="tx-form-notes" name="notes" rows="3"
+            maxlength="500"></textarea></label>
+      </fieldset>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Cancel</button><button
+          type="submit" class="btn btn--primary" value="save">Save Transaction</button></div>
+    </form>
+    <datalist id="parties"></datalist>
+  </dialog>
+
+  <dialog id="tx-confirm" aria-labelledby="tx-confirm-title">
+    <form method="dialog">
+      <h2 class="dialog-title" id="tx-confirm-title">Delete transaction</h2>
+      <p class="muted field-full"></p>
+      <div class="dialog-actions field-full"><button type="submit" class="btn" value="cancel">Cancel</button><button
+          type="submit" class="btn btn--danger" value="delete">Delete</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="invoice-preview" class="drawer" aria-labelledby="preview-title">
+    <div class="profile-body">
+      <div class="dialog-actions wrap">
+        <button type="button" class="btn btn--primary" data-do="print">Print / Save PDF</button>
+        <button type="button" class="btn" data-do="pay">Mark as Paid</button>
+        <button type="button" class="btn" data-do="remind">Send Reminder</button>
+        <button type="button" class="btn" data-do="duplicate">Duplicate</button>
+        <button type="button" class="btn" data-do="edit">Edit</button>
+        <button type="button" class="btn btn--danger" data-do="delete">Delete</button>
+        <button type="button" class="icon-btn" data-do="close" aria-label="Close">×</button>
+      </div>
+      <div class="doc"></div>
+    </div>
+  </dialog>
+
+  <dialog id="invoice-form" aria-labelledby="invoice-form-title">
+    <form method="dialog" novalidate>
+      <h2 class="dialog-title" id="invoice-form-title">Create Invoice</h2>
+      <fieldset class="form-group">
+        <legend class="sr-only">Invoice details</legend>
+        <label for="invoice-form-type">Invoice Type<select id="invoice-form-type" name="type">
+            <option>Customer Sale</option>
+            <option>Supplier Purchase</option>
+          </select></label>
+        <label for="invoice-form-status">Status<select id="invoice-form-status" name="status">
+            <option>Draft</option>
+            <option>Sent</option>
+            <option>Paid</option>
+            <option>Cancelled</option>
+          </select></label>
+        <label for="invoice-form-party">Party Name<input id="invoice-form-party" name="party" list="invoice-parties"
+            required maxlength="80" pattern=".*\S.*"></label>
+        <label for="invoice-form-email">Email<input id="invoice-form-email" name="email" type="email"
+            maxlength="120"></label>
+        <label for="invoice-form-issued">Issue Date<input id="invoice-form-issued" name="issued" type="date"
+            required></label>
+        <label for="invoice-form-due">Due Date<input id="invoice-form-due" name="due" type="date" required></label>
+      </fieldset>
+      <fieldset class="field-full">
+        <legend>Line Items</legend>
+        <div class="lines"></div><button type="button" class="btn" data-add-line>+ Add Line Item</button>
+      </fieldset>
+      <fieldset class="form-group">
+        <legend class="sr-only">Tax, discount and notes</legend>
+        <label for="invoice-form-taxRate">Tax Rate %<input id="invoice-form-taxRate" name="taxRate" type="number"
+            min="0" max="100" step="0.1" value="0"></label>
+        <label for="invoice-form-discount">Discount ($)<input id="invoice-form-discount" name="discount" type="number"
+            min="0" step="0.01" value="0"></label>
+        <dl class="sums field-full">
+          <div>
+            <dt>Subtotal</dt>
+            <dd><output name="out-subtotal"></output></dd>
+          </div>
+          <div>
+            <dt>Tax</dt>
+            <dd><output name="out-tax"></output></dd>
+          </div>
+          <div>
+            <dt><b>Grand Total</b></dt>
+            <dd><b><output name="out-total"></output></b></dd>
+          </div>
+        </dl>
+        <label class="field-full" for="invoice-form-notes">Notes / Payment Terms<textarea id="invoice-form-notes"
+            name="notes" rows="2" maxlength="500"></textarea></label>
+      </fieldset>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Cancel</button><button
+          type="submit" class="btn btn--primary" value="save">Save Invoice</button></div>
+    </form>
+    <datalist id="invoice-parties"></datalist>
+    <datalist id="catalog"></datalist>
+  </dialog>
+
+  <dialog id="invoice-confirm" aria-labelledby="invoice-confirm-title">
+    <form method="dialog">
+      <h2 class="dialog-title" id="invoice-confirm-title">Delete invoice</h2>
+      <p class="muted field-full"></p>
+      <div class="dialog-actions field-full"><button type="submit" class="btn" value="cancel">Cancel</button><button
+          type="submit" class="btn btn--danger" value="delete">Delete</button></div>
+    </form>
+  </dialog>
+
+  <div id="cal-tip" role="tooltip" hidden></div>
+
+  <dialog id="day" class="drawer dash-dialog" lang="id" aria-labelledby="day-title">
+    <div class="dialog-top"><h2 class="dialog-title" id="day-title"></h2><button type="button" class="btn" data-close>Tutup</button></div>
+    <p class="sr-only dash-status" role="status"></p>
+    <section class="dialog-section"><h3>Performa Harian</h3><dl class="day-stats"></dl></section>
+    <section class="dialog-section" aria-label="Penanda warna">
+      <form id="color-form">
+        <fieldset class="swatches"><legend>Penanda Warna Tanggal</legend><input type="radio" name="preset" value="#2563EB" aria-label="Biru" title="Biru" style="--swatch:#2563EB"><input type="radio" name="preset" value="#16A34A" aria-label="Hijau" title="Hijau" style="--swatch:#16A34A"><input type="radio" name="preset" value="#D97706" aria-label="Kuning tua" title="Kuning tua" style="--swatch:#D97706"><input type="radio" name="preset" value="#DC2626" aria-label="Merah" title="Merah" style="--swatch:#DC2626"><input type="radio" name="preset" value="#7C3AED" aria-label="Ungu" title="Ungu" style="--swatch:#7C3AED"><input type="radio" name="preset" value="#0891B2" aria-label="Toska" title="Toska" style="--swatch:#0891B2"><label>Warna Kustom <input type="color" name="custom"></label></fieldset>
+        <div class="dialog-actions"><button type="submit" class="btn btn--primary">Simpan Warna</button><button type="button" class="btn" data-act="color-delete" data-id="color">Hapus Warna</button></div>
+      </form>
+    </section>
+    <section class="dialog-section"><h3>Tugas pada Tanggal Ini</h3><ul class="day-tasks"></ul></section>
+    <section class="dialog-section"><h3>Agenda Harian pada Tanggal Ini</h3><ul class="day-agenda"></ul></section>
+    <section class="dialog-section"><h3>Catatan Tanggal</h3><ul class="day-notes"></ul>
+      <form id="note-form"><label class="field-full">Judul<input name="title" required maxlength="80"></label><label class="field-full">Isi Catatan<textarea name="content" rows="3" maxlength="1000"></textarea></label>
+        <div class="dialog-actions field-full"><button type="submit" class="btn btn--primary">+ Tambah Catatan</button></div></form>
+    </section>
+  </dialog>
+
+  <dialog id="agenda-form" class="dash-dialog" lang="id" aria-labelledby="agenda-title">
+    <form><h2 class="dialog-title" id="agenda-title"></h2>
+      <label class="field-full">Judul<input name="title" required maxlength="80"></label>
+      <label>Kategori<select name="kind"><option value="restock">Restock</option><option value="delivery">Pengiriman</option><option value="stock">Cek Stok</option><option value="sales">Cek Sales</option></select></label>
+      <label>Lokasi<input name="place" maxlength="60"></label>
+      <label>Tanggal<input type="date" name="date" required></label>
+      <label>Jam<input type="time" name="time" required></label>
+      <label class="field-full">Catatan detail (opsional)<textarea name="note" rows="4" maxlength="1000"></textarea></label>
+      <label class="check"><input type="checkbox" name="weekly">Ulangi setiap minggu</label>
+      <div class="dialog-actions field-full"><button type="button" class="btn btn--danger" data-act="agenda-delete" data-id="agenda">Hapus</button><button type="button" class="btn" data-close>Tutup</button><button type="submit" class="btn btn--primary">Simpan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="task-form" class="dash-dialog" lang="id" aria-labelledby="task-title">
+    <form><h2 class="dialog-title" id="task-title"></h2>
+      <label class="field-full">Judul<input name="title" required maxlength="80"></label>
+      <label class="field-full">Tanggal &amp; Jam<input type="datetime-local" name="at" required></label>
+      <label>Kategori / Ikon<select name="icon"><option value="tag">Harga &amp; Promo</option><option value="receipt">Pembayaran</option><option value="package">Barang</option></select></label>
+      <label>Status<select name="status"><option value="urgent">Mendesak</option><option value="running">Berjalan</option><option value="upcoming">Akan Datang</option><option value="done">Selesai</option></select></label>
+      <label class="check"><input type="checkbox" name="pinned">Sematkan / Pin Tugas</label>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Tutup</button><button type="submit" class="btn btn--primary">Simpan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="task-list" class="dash-dialog" lang="id" aria-labelledby="task-list-title">
+    <div class="dialog-top"><h2 class="dialog-title" id="task-list-title">Semua Tugas</h2><button type="button" class="btn" data-close>Tutup</button></div>
+    <div class="segmented" role="tablist" aria-label="Kelompok tugas"><button type="button" role="tab" id="tab-t-month" data-set="taskTab" data-value="month" aria-controls="task-panel" aria-selected="true">Bulan Ini</button><button type="button" role="tab" id="tab-t-done" data-set="taskTab" data-value="done" aria-controls="task-panel" aria-selected="false">Selesai</button><button type="button" role="tab" id="tab-t-archive" data-set="taskTab" data-value="archive" aria-controls="task-panel" aria-selected="false">Arsip Bulan Lalu</button></div>
+    <div id="task-panel" role="tabpanel" aria-labelledby="tab-t-month"><ul class="task-all"></ul></div>
+  </dialog>
+
+  <dialog id="dash-confirm" class="dash-dialog" lang="id" aria-labelledby="dash-confirm-title">
+    <form><h2 class="dialog-title" id="dash-confirm-title">Konfirmasi hapus</h2><p></p>
+      <div class="dialog-actions field-full"><button type="button" class="btn" data-close>Batal</button><button type="submit" class="btn btn--danger">Hapus</button></div>
+    </form>
+  </dialog>
+
+  <output id="toast" popover="manual" aria-live="polite"></output>
+  <div id="print-area"></div>
+</body>
+
+</html>
